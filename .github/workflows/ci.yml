@@ -40,7 +40,7 @@ jobs:
               const markdownOnly = path => path.endsWith('.md') || path.startsWith('docs/') ||
                 ['package.json', 'package-lock.json'].includes(path) || path === 'quality/.markdownlint.json';
               code = paths.some(path => path !== 'LICENSE' && !markdownOnly(path));
-              markdown = paths.some(path => markdownOnly(path) || path.startsWith('.github/'));
+              markdown = paths.some(path => markdownOnly(path) || path.startsWith('.github/') || path.startsWith('quality/commit-and-tag-version/'));
             }
 
             core.setOutput('code', String(code));
@@ -139,6 +139,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - name: Test release gate
+        run: node --test quality/commit-and-tag-version/tag-release.test.cjs
       - name: Cache npm downloads
         uses: actions/cache@v6
         with:
