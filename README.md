@@ -48,7 +48,12 @@ See the [strategy guide](docs/strategies.md) for format comparisons, examples an
 | ISO WKB | `WkbBinaryStrategy` |
 | PostGIS EWKB | `EwkbBinaryStrategy` |
 | MySQL internal binary | `MySQLBinaryStrategy` |
+| MariaDB internal binary | `MariaDbEncoderStrategy` |
 | GeoJSON | `GeoJsonStrategy` |
+
+Use `new Encoder(new MariaDbEncoderStrategy())` to encode XY geometries for
+MariaDB. The result starts with a four-byte little-endian SRID, including zero.
+See the [MariaDB example](docs/strategies.md#encode-a-geometry-for-mariadb).
 
 Encoding does not establish geometric validity. [Validate before encoding](docs/validation.md)
 when your application requires valid geometries. Coordinates are preserved without
