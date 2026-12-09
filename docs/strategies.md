@@ -6,7 +6,7 @@ The encoder accepts mutable and immutable spatial objects without modifying them
 `longitude-one/spatial-core` 1.4.0 or newer within the 1.x series supplies shared
 geometry base codes and SQL/MM WKB dimension offsets. Each strategy keeps its
 own supported-type list: a shared code does not add encoding support. EWKB
-retains its dimension flags, and MySQL binary remains restricted to XY.
+retains its dimension flags. MySQL and MariaDB internal binary support only XY.
 
 ## Choose a format
 
@@ -17,6 +17,7 @@ retains its dimension flags, and MySQL binary remains restricted to XY.
 | `WkbBinaryStrategy` | ISO WKB bytes | XY, XYZ, XYM, XYZM | No |
 | `EwkbBinaryStrategy` | PostGIS EWKB bytes | XY, XYZ, XYM, XYZM | When nonzero |
 | `MySQLBinaryStrategy` | MySQL internal bytes | XY | Always, as a prefix |
+| `MariaDbEncoderStrategy` | MariaDB internal bytes | XY | Always, as a prefix |
 | `GeoJsonStrategy` | GeoJSON geometry text | XY, XYZ | No |
 
 All strategies support Point, LineString, Polygon, their multi-geometries,
@@ -46,6 +47,29 @@ Replace the strategy to change the output format. Strategies can also be
 called directly with `$strategy->encode($point)`.
 Binary strategies return raw bytes; use `bin2hex()` only to display them.
 
+### Encode a geometry for MariaDB
+
+Pass `MariaDbEncoderStrategy` to `Encoder` to produce MariaDB internal geometry
+bytes. The first four bytes store the little-endian SRID (zero if absent),
+followed by little-endian WKB. The SRID belongs to the internal format.
+Standard WKB starts with the byte-order marker. See
+[OGC Simple Feature Access 1.2.1, § 8](https://docs.ogc.org/is/06-103r4/06-103r4.pdf).
+
+```php
+use LongitudeOne\SpatialEncoder\Encoder;
+use LongitudeOne\SpatialEncoder\Strategy\MariaDbEncoderStrategy;
+use LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\PointImmutable;
+
+$encoder = new Encoder(new MariaDbEncoderStrategy());
+$binary = $encoder->encode(new PointImmutable(1, 2, 4326));
+
+echo bin2hex($binary);
+// e61000000101000000000000000000f03f0000000000000040
+```
+
+`MariaDbEncoderStrategy` and `MySQLBinaryStrategy` produce identical bytes and
+apply the same limits and exceptions.
+
 ## Before encoding
 
 Validate your geometry first: encoding is not a general geometry validator.
@@ -61,16 +85,16 @@ An SRID does not transform coordinates.
   `ByteOrderEnum::LITTLE_ENDIAN`; use `ByteOrderEnum::BIG_ENDIAN` for big-endian output. See [Strategy configuration](strategy-configuration.md#wkb-and-ewkb-byte-order).
   WKB uses ISO dimension offsets;
   EWKB uses dimension flags and writes a nonzero SRID only on the outer geometry.
-- **MySQL:** output includes a four-byte SRID prefix and is not plain WKB.
+- **MySQL and MariaDB:** output includes a four-byte little-endian SRID prefix.
   Supply X/longitude before Y/latitude. Only XY is accepted; empty values are
   limited to geometry collections, including nested members.
 - **GeoJSON:** supply WGS 84 longitude/latitude coordinates, with height in metres
   for XYZ. Reference metadata is omitted without checking the supplied SRID.
   Measured coordinates, Triangle, and PolyhedralSurface are rejected.
 
-### MySQL geometry types
+### MySQL and MariaDB geometry types
 
-The explicit MySQL allow-list contains only Point, LineString, Polygon,
+The shared allow-list contains only Point, LineString, Polygon,
 GeometryCollection, MultiPoint, MultiLineString, and MultiPolygon, matching the
 [native MySQL geometry model](https://dev.mysql.com/doc/refman/8.4/en/spatial-type-overview.html).
 This is a vendor capability boundary, not a restriction on ISO spatial types.
@@ -134,7 +158,7 @@ WKT omits the SRID prefix. EMPTY retains its dimension marker, for example
 `COMPOUNDCURVE ZM EMPTY`. The syntax follows the compound-curve and single-curve
 text productions in ISO/IEC CD 13249-3:201x(E), clause 5.1.57
 (Committee Draft, 2009-01-16). EWKT adds the existing nonzero-SRID prefix.
-CompoundCurve remains unsupported by the MySQL binary and GeoJSON strategies.
+CompoundCurve remains unsupported by the MySQL, MariaDB, and GeoJSON strategies.
 
 ### Circular strings in WKB and EWKB
 
