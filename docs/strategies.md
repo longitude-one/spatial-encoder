@@ -97,6 +97,10 @@ Pass the raw bytes to SQL Server as binary data. SQL Server exposes the native
 format through `Serialize()` and `Deserialize()`. Use `bin2hex()` for display.
 `STAsBinary()` returns WKB, which is a separate format.
 
+Before encoding, the caller must reliably establish that the whole spatial value,
+including every nested member, fits the supported SQL Server native V1 profile.
+The encoder runs entirely in PHP and checks native structure and representability.
+
 The native version 1 profile supports Point, LineString, Polygon and their
 multi-geometries, plus geometry collections. It preserves member order,
 nesting, polygon holes, and typed EMPTY values representable by Spatial Types.
@@ -113,12 +117,14 @@ zero as the same integer. Geography rejects zero in both cases. Supported
 Geography SRIDs are the SQL Server 2017 entries in
 `sys.spatial_reference_systems` within the MS-SSCLRT range 4120–4999.
 
-The encoder checks native structure and representability. It sets the SQL Server
-validity bit for non-empty points and empty values. It leaves the bit clear for
-other values because coordinate and structure checks cannot certify topology.
-SQL Server 2017 can deserialize these bytes and read their coordinates, but
-`STIsValid()` returns zero for a cleared bit. SQL Server operations that require
-valid spatial objects and decoders that require the bit may reject these values.
+The encoder sets `IsValid` for structurally validated non-empty points and empty
+values. It leaves the bit at zero for polygons and other values of unknown validity.
+
+For example, SQL Server 2017 deserializes the V1 bytes for the valid Geography
+polygon `POLYGON((2 48, 4 48, 4 50, 2 50, 2 48))` with SRID 4326 and
+`IsValid = 0`. `AsTextZM()` recovers the coordinates, `STIsValid()` returns zero,
+and `STArea()` fails. The current Spatial Decoder rejects the native bytes with
+the bit cleared. See [methods available on invalid geography instances](https://learn.microsoft.com/en-us/sql/t-sql/spatial-geography/makevalid-geography-data-type?view=sql-server-ver17).
 
 Curves and geometry types outside the seven supported types fail with
 `UnsupportedSpatialTypeException`, as does a mismatched family. Mixed coordinate
@@ -127,12 +133,15 @@ dimensions or absent Z/M within a declared dimension raise
 represented, and malformed primitive structures raise
 `UnsupportedGeometryStructureException`.
 
-Use this version 1 profile for Geography simple features that fit within one
-hemisphere and follow SQL Server's ring orientation conventions. SQL Server 2017
-can produce version 2 even for a Polygon, for example when reversing a ring
-makes the interior larger than a hemisphere or when the ring self-intersects.
-Version 2 and FullGlobe are outside this encoder's wire profile. The encoder
-does not determine hemisphere coverage or validate polygon topology.
+For Geography, check that the interior selected by SQL Server's ring orientation
+conventions fits within one hemisphere. Reversing the example ring to
+`POLYGON((2 48, 2 50, 4 50, 4 48, 2 48))` selects an interior larger than a hemisphere.
+SQL Server 2017 serializes this reversed polygon as V2. If the caller passes it
+through, the PHP encoder emits V1 bytes without signalling that the polygon
+falls outside the V1 profile.
+
+SQL Server 2017 also emitted V2 for a self-intersecting ring. Version 2 and
+FullGlobe are outside this encoder's wire profile.
 
 See [MS-SSCLRT revision 9.0, §§ 2.1.1–2.1.7](https://learn.microsoft.com/en-us/openspecs/sql_server_protocols/ms-ssclrt/77460aa9-8c2f-4449-a65e-1d649ebd77fa).
 
