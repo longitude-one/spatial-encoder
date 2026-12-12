@@ -18,15 +18,16 @@ retains its dimension flags. MySQL and MariaDB internal binary support only XY.
 | `EwkbBinaryStrategy` | PostGIS EWKB bytes | XY, XYZ, XYM, XYZM | When nonzero |
 | `MySQLBinaryStrategy` | MySQL internal bytes | XY | Always, as a prefix |
 | `MariaDbEncoderStrategy` | MariaDB internal bytes | XY | Always, as a prefix |
+| `SqlServerWktEncoderStrategy` | SQL Server Geometry or Geography constructor text | XY, XYZ, XYM, XYZM | No |
 | `SqlServerGeometryEncoderStrategy` | SQL Server native Geometry V1 bytes | XY, XYZ, XYM, XYZM | Always, as a prefix |
 | `SqlServerGeographyEncoderStrategy` | SQL Server native Geography V1 bytes | XY, XYZ, XYM, XYZM | Always, as a prefix |
 | `GeoJsonStrategy` | GeoJSON geometry text | XY, XYZ | No |
 
 All strategies support Point, LineString, Polygon, their multi-geometries,
-and geometry collections. WKT, EWKT, WKB, and EWKB also support Triangle
+and geometry collections. Standard WKT, EWKT, WKB, and EWKB also support Triangle
 and PolyhedralSurface; polyhedral surfaces are available in XYZ and XYZM.
-WKT, EWKT, WKB, and EWKB also support CircularString in all four dimensions.
-WKT, EWKT, WKB, and EWKB also support CompoundCurve in all four dimensions.
+Standard WKT, EWKT, WKB, and EWKB also support CircularString and CompoundCurve
+in all four dimensions.
 Other curved geometry types and TIN remain unsupported.
 
 ## Encode an object
@@ -73,6 +74,75 @@ echo bin2hex($binary);
 apply the same limits and exceptions.
 
 ### Encode a spatial object for SQL Server
+
+The application or Doctrine mapping chooses one representation for the entire
+value. Check for an entirely empty value first. A collection may contain members
+and still have no coordinate positions.
+
+| First matching condition | Strategy | SQL Server operation |
+| --- | --- | --- |
+| No positions anywhere, including all-empty collections | Native Geometry or Geography V1 | `CAST` |
+| A populated collection contains an empty Point at any depth, including in a MultiPoint | `SqlServerWktEncoderStrategy` | `STGeomFromText` |
+| Any other populated value | `WkbBinaryStrategy` | `STGeomFromWKB` |
+
+Handle SQL `NULL` separately. The caller supplies the SRID to both constructors
+and checks SQL Server validity and native V1 eligibility independently.
+The encoder does not select a format, bind parameters or certify topology.
+
+#### SQL Server constructor text
+
+SQL Server rejects the NaN ordinates used by WKB for an empty Point.
+Use `SqlServerWktEncoderStrategy::encode(SpatialInterface $spatial): string`
+to preserve that member and the positions of its siblings. The same strategy
+writes X before Y for both [Geometry](https://learn.microsoft.com/en-us/sql/t-sql/spatial-geometry/stgeomfromtext-geometry-data-type?view=sql-server-ver17)
+and [Geography](https://learn.microsoft.com/en-us/sql/t-sql/spatial-geography/stgeomfromtext-geography-data-type?view=sql-server-ver17).
+
+```php
+require 'vendor/autoload.php';
+
+use LongitudeOne\SpatialEncoder\Encoder;
+use LongitudeOne\SpatialEncoder\Strategy\SqlServerWktEncoderStrategy;
+use LongitudeOne\SpatialTypes\Types\Dimension3m\Geometry\GeometryCollectionImmutable;
+use LongitudeOne\SpatialTypes\Types\Dimension3m\Geometry\PointImmutable;
+
+$collection = new GeometryCollectionImmutable(4326, [
+    new PointImmutable(srid: 4326),
+    new PointImmutable(2, 48, 59, 4326),
+]);
+
+$encoder = new Encoder(new SqlServerWktEncoderStrategy());
+echo $encoder->encode($collection);
+// GEOMETRYCOLLECTION (POINT EMPTY, POINT (2 48 NULL 59))
+```
+
+The result contains only the text argument. Pass `$collection->getSrid()`
+separately. This SQL Server dialect omits the ISO WKT dimension markers
+at every nesting level. Compare ISO/IEC CD 13249-3:201x(E), § 5.1.57
+(Committee Draft, 2009-01-16). Existing WKT, EWKT, WKB, EWKB and native
+strategies keep their original formats.
+
+| Dimension | SQL Server text |
+| --- | --- |
+| XY | `POINT (2 48)` |
+| XYZ | `POINT (2 48 7)` |
+| XYM | `POINT (2 48 NULL 59)` |
+| XYZM | `POINT (2 48 7 59)` |
+
+For XYM, `NULL` reserves the elevation slot so SQL Server reads the fourth
+ordinate as a measure. A MultiPoint uses untyped member bodies, for example
+`MULTIPOINT (EMPTY, (2 48), EMPTY)`. A value with no coordinates has no
+textual indication of Z or M, so use native dimension flags to persist it.
+The encoder retains negative zero. SQL Server may convert `-0.0` to `+0.0`
+when parsing WKT. This is the only permitted loss of precision.
+
+This dialect supports the seven types in the native profile. Unsupported
+types raise `UnsupportedSpatialTypeException`. Mixed dimensions and missing
+declared Z or M raise `UnsupportedDimensionException`. Incompatible family
+or spatial reference, malformed structures, empty line or ring vertices
+and coordinates that cannot fit in a finite double raise
+`UnsupportedGeometryStructureException`.
+
+#### Native SQL Server V1
 
 Use `SqlServerGeometryEncoderStrategy` for a `geometry` column and
 `SqlServerGeographyEncoderStrategy` for a `geography` column. Each strategy
@@ -155,7 +225,7 @@ See [MS-SSCLRT revision 9.0, §§ 2.1.1–2.1.7](https://learn.microsoft.com/en-
 Validate your geometry first: encoding is not a general geometry validator.
 See [Validate Before Encoding](validation.md).
 
-An SRID does not transform coordinates. SQL Server Geography is the only strategy
+An SRID does not transform coordinates. Native SQL Server Geography is the only strategy
 that writes latitude before longitude. All strategies preserve public X/Y coordinates
 without reprojection or unit conversion.
 
