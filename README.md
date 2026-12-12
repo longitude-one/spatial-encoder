@@ -49,6 +49,8 @@ See the [strategy guide](docs/strategies.md) for format comparisons, examples an
 | PostGIS EWKB | `EwkbBinaryStrategy` |
 | MySQL internal binary | `MySQLBinaryStrategy` |
 | MariaDB internal binary | `MariaDbEncoderStrategy` |
+| SQL Server native Geometry V1 | `SqlServerGeometryEncoderStrategy` |
+| SQL Server native Geography V1 | `SqlServerGeographyEncoderStrategy` |
 | GeoJSON | `GeoJsonStrategy` |
 
 Use `new Encoder(new MariaDbEncoderStrategy())` to encode XY geometries for
@@ -57,7 +59,8 @@ See the [MariaDB example](docs/strategies.md#encode-a-geometry-for-mariadb).
 
 Encoding does not establish geometric validity. [Validate before encoding](docs/validation.md)
 when your application requires valid geometries. Coordinates are preserved without
-reprojection or axis swapping; supported types and dimensions depend on the strategy.
+reprojection. SQL Server Geography writes latitude before longitude on the wire.
+Supported types and dimensions depend on the strategy.
 
 To add a format, implement `StrategyInterface` and pass it to `Encoder`.
 
