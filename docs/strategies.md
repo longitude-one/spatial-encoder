@@ -120,6 +120,11 @@ Geography SRIDs are the SQL Server 2017 entries in
 The encoder sets `IsValid` for structurally validated non-empty points and empty
 values. It leaves the bit at zero for polygons and other values of unknown validity.
 
+For `GEOGRAPHY` V1, MS-SSCLRT specifies that the validity bit `V` (`0x04`) is
+always set. The encoder deliberately deviates from that requirement by leaving
+the bit clear when validity is unknown.
+[MS-SSCLRT revision 9.0, § 2.1.1, p. 10](https://sqlprotocoldoc.z19.web.core.windows.net/MS-SSCLRT/%5BMS-SSCLRT%5D.pdf#page=10)
+
 For example, SQL Server 2017 deserializes the V1 bytes for the valid Geography
 polygon `POLYGON((2 48, 4 48, 4 50, 2 50, 2 48))` with SRID 4326 and
 `IsValid = 0`. `AsTextZM()` recovers the coordinates, `STIsValid()` returns zero,
