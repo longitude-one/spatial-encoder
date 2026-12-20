@@ -76,7 +76,7 @@ Documentation required by an implementation is part of the work and MUST NOT be 
 
 ## Build, Test, and Development Commands
 
-Use PHP 8.4 or newer and Composer 2. CI exercises PHP 8.4 and 8.5.
+Use PHP 8.4 or newer and Composer 2. CI exercises PHP 8.4, 8.5, and 8.6.
 
 There is no application server or build step.
 
