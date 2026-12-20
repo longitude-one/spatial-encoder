@@ -52,7 +52,8 @@ jobs:
               {php: '8.4', symfony: '^6.4', coverage: false},
               {php: '8.4', symfony: '^7.4', coverage: false},
               {php: '8.4', symfony: '^8.0', coverage: true},
-              {php: '8.5', symfony: '^8.0', coverage: false}
+              {php: '8.5', symfony: '^8.0', coverage: false},
+              {php: '8.6', symfony: '^8.0', coverage: false}
             ];
 
             const experimental = [];
