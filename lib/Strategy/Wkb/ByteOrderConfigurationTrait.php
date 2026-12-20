@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace LongitudeOne\SpatialEncoder\Strategy\Wkb;
 
-use LongitudeOne\Core\Enum\ByteOrderEnum;
+use LongitudeOne\SpatialCore\Enum\ByteOrderEnum;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**

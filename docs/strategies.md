@@ -3,7 +3,7 @@
 Choose a strategy for the format expected by your consumer.
 The encoder accepts mutable and immutable spatial objects without modifying them.
 
-`longitude-one/spatial-core` 1.4.0 or newer within the 1.x series supplies shared
+`longitude-one/spatial-core` 2.0.1 or newer within the 2.x series supplies shared
 geometry base codes and SQL/MM WKB dimension offsets. Each strategy keeps its
 own supported-type list: a shared code does not add encoding support. EWKB
 retains its dimension flags. MySQL and MariaDB internal binary support only XY.

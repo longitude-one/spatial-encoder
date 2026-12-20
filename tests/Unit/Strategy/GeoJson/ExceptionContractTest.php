@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace LongitudeOne\SpatialEncoder\Tests\Unit\Strategy\GeoJson;
 
-use LongitudeOne\Core\Enum\GeometryTypeEnum;
+use LongitudeOne\SpatialCore\Enum\GeometryTypeEnum;
 use LongitudeOne\SpatialEncoder\Encoder;
 use LongitudeOne\SpatialEncoder\Exception\ExceptionInterface;
 use LongitudeOne\SpatialEncoder\Exception\JsonEncodingException;

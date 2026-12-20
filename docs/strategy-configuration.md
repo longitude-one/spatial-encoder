@@ -11,7 +11,7 @@ The following built-in options are available:
 | Strategies | Option | Default | Accepted type | Effect |
 | --- | --- | --- | --- | --- |
 | GeoJSON | `pretty_print` | `false` | `bool` | Add JSON indentation without changing coordinates or reference handling |
-| WKB, EWKB | `byte_order` | `ByteOrderEnum::LITTLE_ENDIAN` | `LongitudeOne\Core\Enum\ByteOrderEnum` | Select little-endian or big-endian output |
+| WKB, EWKB | `byte_order` | `ByteOrderEnum::LITTLE_ENDIAN` | `LongitudeOne\SpatialCore\Enum\ByteOrderEnum` | Select little-endian or big-endian output |
 
 ```php
 use LongitudeOne\SpatialEncoder\Encoder;
@@ -26,13 +26,16 @@ Other formats reject `pretty_print`. No precision reduction, dimension conversio
 
 ### WKB and EWKB byte order
 
+When upgrading from an earlier Encoder 1.0 release candidate, update Core enum
+imports from `LongitudeOne\Core\Enum` to `LongitudeOne\SpatialCore\Enum`.
+
 Both binary strategies accept only the core enum for `byte_order`. Omitted and
 explicit `LITTLE_ENDIAN` configurations produce exactly the same existing bytes.
 WKB keeps ISO dimension offsets and omits SRIDs; EWKB keeps dimension flags and
 includes a nonzero SRID only on the outer geometry.
 
 ```php
-use LongitudeOne\Core\Enum\ByteOrderEnum;
+use LongitudeOne\SpatialCore\Enum\ByteOrderEnum;
 use LongitudeOne\SpatialEncoder\Strategy\EwkbBinaryStrategy;
 use LongitudeOne\SpatialEncoder\Strategy\WkbBinaryStrategy;
 use LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\PointImmutable;

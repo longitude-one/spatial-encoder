@@ -110,7 +110,7 @@ Also satisfy PHPStan, PHP Mess Detector, and PHP_CodeSniffer using their reposit
 
 Agents MUST NOT weaken rules, tests, static analysis, or add suppressions merely to make an implementation pass.
 
-Use `LongitudeOne\Core\Enum\GeometryTypeEnum` for geometry types.
+Use `LongitudeOne\SpatialCore\Enum\GeometryTypeEnum` for geometry types.
 
 Current fixtures use `SpatialTypes\Types\Dimension2` classes.
 
