@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace LongitudeOne\SpatialEncoder\Tests\Unit\Strategy\Ewkb;
 
-use LongitudeOne\Core\Enum\ByteOrderEnum;
+use LongitudeOne\SpatialCore\Enum\ByteOrderEnum;
 use LongitudeOne\SpatialEncoder\Strategy\Ewkb\EwkbTypeEncoder;
 use LongitudeOne\SpatialEncoder\Strategy\EwkbBinaryStrategy;
 use LongitudeOne\SpatialTypes\Types\Dimension2\CircularString as MutableCircularString;

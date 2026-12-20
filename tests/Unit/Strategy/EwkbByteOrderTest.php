@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace LongitudeOne\SpatialEncoder\Tests\Unit\Strategy;
 
-use LongitudeOne\Core\Enum\ByteOrderEnum;
+use LongitudeOne\SpatialCore\Enum\ByteOrderEnum;
 use LongitudeOne\SpatialEncoder\Strategy\EwkbBinaryStrategy;
 use LongitudeOne\SpatialEncoder\Strategy\Wkb\ByteOrderConfigurationTrait;
 use LongitudeOne\SpatialTypes\Types\Dimension2\Geometry\PointImmutable as Point;
