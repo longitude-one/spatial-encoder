@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## 1.0.0-RC.4 (2026-12-20)
+
+### Dependency changes
+
+* Adopt Spatial Core 2.0.1 or later in the 2.x series ([#68](https://github.com/longitude-one/spatial-encoder/pull/68)).
+* Require Spatial Types 1.0.1 or later and test PHP 8.6 ([#69](https://github.com/longitude-one/spatial-encoder/pull/69)).
+
 ## 1.0.0-RC.3 (2026-12-12)
 
 ### ✨ New Features — 1.0.0-RC.3
