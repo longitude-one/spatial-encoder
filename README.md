@@ -17,7 +17,7 @@ Requires PHP 8.4 or newer, `longitude-one/spatial-core` `^2.0.1`, and
 `longitude-one/spatial-types` `^1.0.1`. Composer installs the required dependencies.
 
 ```bash
-composer require longitude-one/spatial-encoder:^1.0.0-RC.4
+composer require longitude-one/spatial-encoder:^1.0.0
 ```
 
 ## Usage
