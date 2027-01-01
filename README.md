@@ -11,6 +11,12 @@
 Encode LongitudeOne spatial objects as text or binary data.
 Choose a strategy for the target format; both mutable and immutable objects are accepted.
 
+## Version support
+
+Use the stable 1.x series for new applications. It receives active support through 31 December 2027
+and security fixes through 31 December 2028.
+The next major, 2.x, is forecast for 2028.
+
 ## Installation
 
 Requires PHP 8.4 or newer, `longitude-one/spatial-core` `^2.0.1`, and
