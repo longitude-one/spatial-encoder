@@ -3,7 +3,7 @@
 /*
  * This file is part of the LongitudeOne Spatial project.
  *
- * Copyright (c) 2026 Alexandre Tranchant <alexandre.tranchant@gmail.com>
+ * Copyright (c) 2026-2027 Alexandre Tranchant <alexandre.tranchant@gmail.com>
  *
  * See LICENSE for copyright and license information.
  *
@@ -23,12 +23,11 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- *
- * @covers \LongitudeOne\SpatialEncoder\Exception\UnavailableResourceException
- * @covers \LongitudeOne\SpatialEncoder\Exception\UnsupportedDimensionException
- * @covers \LongitudeOne\SpatialEncoder\Exception\UnsupportedSpatialInterfaceException
- * @covers \LongitudeOne\SpatialEncoder\Exception\UnsupportedSpatialTypeException
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(UnavailableResourceException::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(UnsupportedDimensionException::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(UnsupportedSpatialInterfaceException::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(UnsupportedSpatialTypeException::class)]
 class ExceptionTest extends TestCase
 {
     /**

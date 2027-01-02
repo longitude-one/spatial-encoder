@@ -3,7 +3,7 @@
 /*
  * This file is part of the LongitudeOne Spatial project.
  *
- * Copyright (c) 2026 Alexandre Tranchant <alexandre.tranchant@gmail.com>
+ * Copyright (c) 2026-2027 Alexandre Tranchant <alexandre.tranchant@gmail.com>
  *
  * See LICENSE for copyright and license information.
  *
@@ -39,9 +39,8 @@ use PHPUnit\Framework\TestCase;
  * > select HEX(ST_GeomFromText('POINT(0 0)', 4326, 'axis-order=long-lat'))
  *
  * @internal
- *
- * @covers \LongitudeOne\SpatialEncoder\Strategy\MySQLBinaryStrategy
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(MySQLBinaryStrategy::class)]
 class MySQLStrategyTest extends TestCase
 {
     // See ../README.md to understand how these expected hexadecimal values were established.

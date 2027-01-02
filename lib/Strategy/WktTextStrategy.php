@@ -3,7 +3,7 @@
 /*
  * This file is part of the LongitudeOne Spatial project.
  *
- * Copyright (c) 2026 Alexandre Tranchant <alexandre.tranchant@gmail.com>
+ * Copyright (c) 2026-2027 Alexandre Tranchant <alexandre.tranchant@gmail.com>
  *
  * See LICENSE for copyright and license information.
  *
@@ -74,7 +74,7 @@ class WktTextStrategy extends AbstractConfigurableStrategy implements StrategyIn
             $spatial instanceof MultiLineStringInterface => $this->writeMembers($spatial->getLineStrings()),
             $spatial instanceof MultiPolygonInterface => $this->writeMembers($spatial->getPolygons()),
             $spatial instanceof PolyhedralSurfaceInterface => $this->writeMembers($spatial->getPatches()),
-            $spatial instanceof CollectionInterface => implode(', ', array_map($this->writeGeometry(...), $spatial->getElements())),
+            $spatial instanceof CollectionInterface => implode(', ', \array_map($this->writeGeometry(...), $spatial->getElements())),
             default => new WktPointEncoder()->writePoint($spatial),
         };
     }
@@ -96,6 +96,6 @@ class WktTextStrategy extends AbstractConfigurableStrategy implements StrategyIn
      */
     private function writeMembers(array $members): string
     {
-        return implode(', ', array_map($this->writeBody(...), $members));
+        return implode(', ', \array_map($this->writeBody(...), $members));
     }
 }

@@ -3,7 +3,7 @@
 /*
  * This file is part of the LongitudeOne Spatial project.
  *
- * Copyright (c) 2026 Alexandre Tranchant <alexandre.tranchant@gmail.com>
+ * Copyright (c) 2026-2027 Alexandre Tranchant <alexandre.tranchant@gmail.com>
  *
  * See LICENSE for copyright and license information.
  *
@@ -36,7 +36,7 @@ final class WktPointEncoder
             throw new UnsupportedSpatialInterfaceException($point::class);
         }
 
-        return implode(' ', array_map($this->writeCoordinate(...), $point->toArray()));
+        return implode(' ', \array_map($this->writeCoordinate(...), $point->toArray()));
     }
 
     /**

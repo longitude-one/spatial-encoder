@@ -3,7 +3,7 @@
 /*
  * This file is part of the LongitudeOne Spatial project.
  *
- * Copyright (c) 2026 Alexandre Tranchant <alexandre.tranchant@gmail.com>
+ * Copyright (c) 2026-2027 Alexandre Tranchant <alexandre.tranchant@gmail.com>
  *
  * See LICENSE for copyright and license information.
  *
@@ -36,9 +36,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- *
- * @covers \LongitudeOne\SpatialEncoder\Strategy\EwkbBinaryStrategy
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(EwkbBinaryStrategy::class)]
 class EwkbStrategyTest extends TestCase
 {
     // private const GEOMETRY_COLLECTION_EMBEDDED = '0107000020E6100000030000000101000000CDCCCCCCCC0C4540F6285C8FC2354540010200000003000000000000000000000000000000000000000000000000000000000000000000F0BF000000000000F03F0000000000000040010700000000000000';
