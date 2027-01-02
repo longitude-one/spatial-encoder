@@ -26,9 +26,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- *
- * @covers \LongitudeOne\SpatialEncoder\Strategy\WktTextStrategy
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(WktTextStrategy::class)]
 class WktStrategyTest extends TestCase
 {
     /**

@@ -23,12 +23,11 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- *
- * @covers \LongitudeOne\SpatialEncoder\Exception\UnavailableResourceException
- * @covers \LongitudeOne\SpatialEncoder\Exception\UnsupportedDimensionException
- * @covers \LongitudeOne\SpatialEncoder\Exception\UnsupportedSpatialInterfaceException
- * @covers \LongitudeOne\SpatialEncoder\Exception\UnsupportedSpatialTypeException
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(UnavailableResourceException::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(UnsupportedDimensionException::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(UnsupportedSpatialInterfaceException::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(UnsupportedSpatialTypeException::class)]
 class ExceptionTest extends TestCase
 {
     /**

@@ -39,9 +39,8 @@ use PHPUnit\Framework\TestCase;
  * > select HEX(ST_GeomFromText('POINT(0 0)', 4326, 'axis-order=long-lat'))
  *
  * @internal
- *
- * @covers \LongitudeOne\SpatialEncoder\Strategy\MySQLBinaryStrategy
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(MySQLBinaryStrategy::class)]
 class MySQLStrategyTest extends TestCase
 {
     // See ../README.md to understand how these expected hexadecimal values were established.

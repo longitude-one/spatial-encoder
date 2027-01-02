@@ -23,9 +23,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- *
- * @covers \LongitudeOne\SpatialEncoder\Encoder
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(Encoder::class)]
 class EncoderTest extends TestCase
 {
     /**

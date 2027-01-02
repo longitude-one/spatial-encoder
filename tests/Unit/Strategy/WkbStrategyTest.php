@@ -37,9 +37,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- *
- * @covers \LongitudeOne\SpatialEncoder\Strategy\WkbBinaryStrategy
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(WkbBinaryStrategy::class)]
 class WkbStrategyTest extends TestCase
 {
     private const GEOMETRY_COLLECTION_EMPTY = '010700000000000000';

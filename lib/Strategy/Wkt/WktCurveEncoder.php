@@ -34,14 +34,14 @@ final class WktCurveEncoder
     public function writeCoordinates(CurveInterface $curve, callable $writeBody, callable $writeGeometry): string
     {
         if ($curve instanceof CompoundCurveInterface) {
-            return implode(', ', array_map(
+            return implode(', ', \array_map(
                 static fn (CurveInterface $component): string => $component instanceof LineStringInterface ? $writeBody($component) : $writeGeometry($component),
                 $curve->getCurves()
             ));
         }
 
         if ($curve instanceof LineStringInterface || $curve instanceof CircularStringInterface) {
-            return implode(', ', array_map(new WktPointEncoder()->writePoint(...), $curve->getPoints()));
+            return implode(', ', \array_map(new WktPointEncoder()->writePoint(...), $curve->getPoints()));
         }
 
         return new WktPointEncoder()->writePoint($curve);
